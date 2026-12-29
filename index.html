@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Infinity">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<title>Infinity</title>
+<style>
+:root{color-scheme:dark;--bg:#100f16;--panel:#191821;--panel2:#211f2b;--line:#302d3b;--text:#f4f1fa;--muted:#a8a2b5;--purple:#9a63ef;--purple2:#7543c5;--danger:#ef777e;--good:#70c99b;--radius:1.125rem}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer} .app{max-width:47.5rem;margin:auto;padding:env(safe-area-inset-top) 1rem calc(1.75rem + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0.125rem 1.125rem}.brand{display:flex;align-items:center;gap:0.6875rem}.mark{width:2.75rem;height:2.75rem;border-radius:0.8125rem;background:#17171d;border:0.0625rem solid #34343b;display:grid;place-items:center;padding:0.35rem;box-shadow:0 0 0.12rem #fff2}.mark svg{display:block;width:100%;height:100%;overflow:visible}.brand h1{font-size:1.25rem;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:0.75rem;margin-top:0.0625rem}
+.iconbtn{border:0.0625rem solid var(--line);background:var(--panel);color:var(--text);border-radius:0.75rem;width:2.625rem;height:2.625rem;font-size:1.125rem}
+.tabs{display:flex;gap:0.375rem;background:var(--panel);border:0.0625rem solid var(--line);padding:0.3125rem;border-radius:0.875rem;margin-bottom:1.125rem}.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:0.625rem 0.3125rem;border-radius:0.625rem;font-size:0.875rem}.tab.active{background:var(--panel2);color:var(--text);font-weight:650}
+.panel{background:var(--panel);border:0.0625rem solid var(--line);border-radius:var(--radius);padding:1.0625rem;margin-bottom:0.875rem}.eyebrow{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.0625rem;color:var(--muted);font-weight:700}.dayhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.875rem}.dayhead h2{font-size:1.1875rem;margin:0.1875rem 0 0;letter-spacing:-.4px}.date-nav{display:flex;gap:0.4375rem}.date-nav button{width:2.125rem;height:2.125rem;border-radius:0.625rem;border:0.0625rem solid var(--line);background:var(--panel2);color:var(--text)}
+.budgetrow{display:flex;justify-content:space-between;align-items:end;margin:0.75rem 0 0.5625rem}.bigtime{font-size:2rem;font-weight:750;letter-spacing:-1.2px}.subtime{font-size:0.8125rem;color:var(--muted)}.progress{height:0.5625rem;background:#302c3a;border-radius:6.1875rem;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8651d6,#b18aff);border-radius:6.1875rem;transition:width .2s}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:0.9375rem}.metric{background:var(--panel2);border-radius:0.75rem;padding:0.6875rem}.metric b{display:block;font-size:1.125rem}.metric span{color:var(--muted);font-size:0.6875rem}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:1.375rem 0.125rem 0.625rem}.sectionhead h3{font-size:1rem;margin:0}.textbtn{background:none;border:0;color:#bd9aff;font-size:0.8125rem;padding:0.375rem}
+.primary{border:0;background:var(--purple);color:white;font-weight:700;border-radius:0.875rem;padding:0.875rem 1.0625rem;box-shadow:0 0.3125rem 1.125rem #0003}.primary:active{background:var(--purple2)}.logbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:0.5625rem;font-size:1rem;margin:0.875rem 0}.logbtn .plus{font-size:1.375rem;line-height:1rem}
+.entry{display:flex;align-items:center;gap:0.75rem;padding:0.8125rem 0.75rem;background:var(--panel);border:0.0625rem solid var(--line);border-radius:0.875rem;margin-bottom:0.5rem}.dot{width:0.625rem;height:2.375rem;border-radius:0.5625rem;flex:none}.entrymain{min-width:0;flex:1}.entrytitle{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entrymeta{font-size:0.75rem;color:var(--muted);margin-top:0.1875rem}.duration{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.entryactions{display:flex;gap:0.1875rem}.entryactions button{border:0;background:transparent;color:var(--muted);padding:0.375rem;font-size:1rem}
+.empty{text-align:center;color:var(--muted);padding:1.75rem 0.75rem;border:0.0625rem dashed var(--line);border-radius:0.875rem;font-size:0.875rem}
+.view{display:none}.view.active{display:block}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}.field{display:flex;flex-direction:column;gap:0.375rem;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:0.75rem;color:var(--muted);font-weight:650}.field input,.field select{width:100%;min-width:0;background:#111019;border:0.0625rem solid #393545;border-radius:0.6875rem;color:var(--text);padding:0.75rem 0.6875rem;min-height:2.875rem;outline:none}.field input:focus,.field select:focus{border-color:var(--purple)}.field input[type=date],.field input[type=time]{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:0.875rem;z-index:5}.modalback.open{display:flex}.modal{width:min(100%,35rem);max-height:92dvh;overflow:auto;background:#1a1922;border:0.0625rem solid var(--line);border-radius:1.375rem;padding:1.1875rem;box-shadow:0 1.25rem 4.375rem #0009}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.0625rem}.modalhead h2{font-size:1.1875rem;margin:0}.close{border:0;background:var(--panel2);color:var(--text);border-radius:0.625rem;width:2.125rem;height:2.125rem;font-size:1.25rem}.modalactions{display:flex;gap:0.5625rem;margin-top:1.125rem}.modalactions button{flex:1}.secondary{background:var(--panel2);border:0.0625rem solid var(--line);color:var(--text);border-radius:0.8125rem;padding:0.75rem;font-weight:650}.danger{color:var(--danger)}
+.quickrow{display:flex;gap:0.5rem;overflow:auto;padding:0.125rem 0 0.4375rem}.quick{flex:none;background:var(--panel2);border:0.0625rem solid var(--line);color:var(--text);border-radius:0.75rem;padding:0.625rem 0.75rem;font-size:0.8125rem}.quick strong{display:block}.quick small{color:var(--muted)}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.8125rem 0;border-bottom:0.0625rem solid var(--line)}.settingrow:last-child{border-bottom:0}.settingrow b{display:block;font-size:0.875rem}.settingrow small{display:block;color:var(--muted);font-size:0.75rem;margin-top:0.1875rem}.settingrow button{flex:none}
+.colorinput{height:2.875rem!important;padding:0.3125rem!important;width:3.625rem!important}.hint{font-size:0.75rem;color:var(--muted);margin:0.625rem 0 0}.statbar{display:flex;align-items:center;gap:0.625rem;margin:0.75rem 0}.statbar .name{width:6.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.8125rem}.statbar .track{height:0.5625rem;background:#302c3a;border-radius:6.1875rem;flex:1;overflow:hidden}.statbar .track span{height:100%;display:block;border-radius:6.1875rem}.statbar .val{font-size:0.75rem;color:var(--muted);width:3.375rem;text-align:right}.trendchart{display:flex;align-items:stretch;gap:0.45rem;min-height:12rem;overflow-x:auto;padding:0.5rem 0 0.25rem}.trendcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0.3rem;min-width:3.4rem;flex:1;font-size:0.65rem;color:var(--muted)}.trendcol small{white-space:nowrap}.trendcol b{font-size:0.62rem;font-weight:600;white-space:nowrap;color:var(--text)}.trendbarwrap{height:7.5rem;width:1.2rem;background:#302c3a;border-radius:0.45rem;display:flex;align-items:flex-end;overflow:hidden}.trendbar{width:100%;min-height:0.15rem;background:linear-gradient(180deg,#b18aff,#7543c5);border-radius:0.4rem 0.4rem 0 0}
+@media(min-width:37.5rem){.app{padding-left:1.5rem;padding-right:1.5rem}.modalback{align-items:center}.panel{padding:1.25rem}}
+@media(max-width:37.5rem){.entrygrid{grid-template-columns:minmax(0,1fr)}.entrygrid .field{grid-column:1/-1}}
+@media(max-width:23.75rem){.app{padding-left:0.6875rem;padding-right:0.6875rem}.panel{padding:0.875rem}.metric{padding:0.5625rem}.bigtime{font-size:1.75rem}}
+/* Respect the HTML hidden attribute; .field otherwise overrides it. */
+[hidden]{display:none!important}
+@media(max-width:37.5rem){.historygrid{grid-template-columns:minmax(0,1fr)}.historygrid .field{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark" aria-label="Infinity logo"><svg viewBox="0 0 64 32" role="img" aria-hidden="true"><defs><linearGradient id="infinityStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#d8d8dc"/></linearGradient><filter id="softGlow" x="-20%" y="-35%" width="140%" height="170%"><feGaussianBlur stdDeviation="1.15" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M32 16C25 7 20 3 14 3 7.5 3 3 8.5 3 16s4.5 13 11 13c6 0 11-4 18-13s12-13 18-13c6.5 0 11 5.5 11 13s-4.5 13-11 13c-6 0-11-4-18-13Z" fill="none" stroke="url(#infinityStroke)" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/></svg></div><div><h1>Infinity</h1><small>Your time, accounted for.</small></div></div></header>
+<nav class="tabs"><button class="tab active" data-view="today">Today</button><button class="tab" data-view="history">History</button><button class="tab" data-view="settings">Options</button></nav>
+<main>
+<section class="view active" id="today">
+<div class="panel">
+<div class="dayhead"><div><div class="eyebrow">Daily overview</div><h2 id="todayLabel">Today</h2></div><div class="date-nav"><button id="prevDay">‹</button><button id="nextDay">›</button></div></div>
+<div class="budgetrow"><div><div class="eyebrow">Accounted for</div><div class="bigtime" id="accounted">0h 00m</div></div><div class="subtime" id="percent">0% of day</div></div>
+<div class="progress"><span id="progressFill"></span></div>
+<div class="metrics"><div class="metric"><b id="remaining">24h</b><span>Unaccounted</span></div><div class="metric"><b id="entriesCount">0</b><span>Activities</span></div><div class="metric"><b id="totalTracked">0h</b><span>Logged</span></div></div>
+</div>
+<button class="primary logbtn" id="newEntry"><span class="plus">＋</span> Log activity</button>
+<div id="quickArea" hidden><div class="sectionhead"><h3>Quick log</h3><span class="eyebrow">Presets</span></div><div class="quickrow" id="quickPresets"></div></div>
+<div class="sectionhead"><h3>Activity log</h3><button class="textbtn" id="sortToggle">Newest first</button></div>
+<div id="entryList"></div>
+</section>
+<section class="view" id="history">
+<div class="panel"><div class="eyebrow">Browse records</div><h2 style="margin:0.25rem 0 0.875rem;font-size:1.25rem">History & statistics</h2><div class="formgrid historygrid"><div class="field"><label for="historyRange">Time range</label><select id="historyRange" aria-label="History time range"><option value="month">Selected month</option><option value="all">All time</option></select></div><div class="field" id="monthField"><label for="monthPick">Month</label><input type="month" id="monthPick"></div><div class="field full"><label for="historyCategory">Category</label><select id="historyCategory"><option value="">All categories</option></select></div></div></div>
+<div class="sectionhead"><h3 id="historyActivityTitle">Monthly activity</h3><span class="eyebrow" id="monthTotal"></span></div><div id="historyTrend" class="panel" hidden></div><div id="historyList"></div>
+<div class="sectionhead"><h3>Category breakdown</h3><span class="eyebrow" id="breakdownPeriod">Selected month</span></div><div class="panel" id="breakdown"></div>
+</section>
+<section class="view" id="settings">
+<div class="sectionhead"><h3>Categories</h3><button class="textbtn" id="addCategory">＋ Add category</button></div><div class="panel" id="categoryList"></div>
+<div class="sectionhead"><h3>Quick-log presets</h3><button class="textbtn" id="addPreset">＋ Add preset</button></div><div class="panel" id="presetList"></div>
+<div class="sectionhead"><h3>Data & backups</h3></div><div class="panel">
+<div class="settingrow"><div><b>Export backup</b><small>Download all entries, categories, and presets as JSON.</small></div><button class="secondary" id="exportBtn">Export</button></div>
+<div class="settingrow"><div><b>Import backup</b><small>Restore or merge a DayLedger JSON backup.</small></div><button class="secondary" id="importBtn">Import</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+<div class="settingrow"><div><b>Storage</b><small>Saved in this browser on this device. Not uploaded.</small></div><span style="color:var(--good);font-size:0.75rem">Local only</span></div>
+<p class="hint">Export backups regularly. Clearing Safari website data can erase locally stored records. An exported backup is the portable copy.</p>
+</div>
+</section>
+</main>
+</div>
+<div class="modalback" id="entryModal"><div class="modal">
+<div class="modalhead"><h2 id="entryModalTitle">Log activity</h2><button class="close" data-close="entryModal">×</button></div>
+<form id="entryForm"><input type="hidden" id="entryId">
+<div class="formgrid entrygrid">
+<div class="field full"><label for="entryCategory">Category</label><select id="entryCategory"></select></div>
+<div class="field"><label for="entryDate">Date</label><input id="entryDate" type="date" required></div>
+<div class="field"><label for="entryStart">Start time</label><input id="entryStart" type="time" required></div>
+<div class="field"><label for="entryEnd">End time</label><input id="entryEnd" type="time" required></div>
+</div>
+<div class="modalactions"><button type="button" class="secondary" data-close="entryModal">Cancel</button><button type="submit" class="primary">Save activity</button></div>
+</form></div></div>
+<div class="modalback" id="categoryModal"><div class="modal">
+<div class="modalhead"><h2 id="categoryModalTitle">Add category</h2><button class="close" data-close="categoryModal">×</button></div>
+<form id="categoryForm"><input type="hidden" id="categoryId"><div class="formgrid"><div class="field full"><label for="categoryName">Category name</label><input id="categoryName" maxlength="40" required></div><div class="field"><label for="categoryColor">Color</label><input id="categoryColor" type="color" class="colorinput" value="#8c47eb"></div><div class="field"><label for="categoryHex">HEX color</label><input id="categoryHex" value="#8c47eb" pattern="#[0-9a-fA-F]{6}" required></div></div><div class="modalactions"><button type="button" class="secondary" data-close="categoryModal">Cancel</button><button class="primary" type="submit">Save category</button></div></form>
+</div></div>
+<div class="modalback" id="presetModal"><div class="modal">
+<div class="modalhead"><h2 id="presetModalTitle">Add preset</h2><button class="close" data-close="presetModal">×</button></div>
+<form id="presetForm"><input type="hidden" id="presetId"><div class="formgrid"><div class="field full"><label for="presetName">Preset name</label><input id="presetName" maxlength="70" required></div><div class="field full"><label for="presetCategory">Category</label><select id="presetCategory"></select></div><div class="field"><label for="presetDuration">Default duration (minutes)</label><input id="presetDuration" type="number" min="1" max="1440" value="60" required></div></div><div class="modalactions"><button type="button" class="secondary" data-close="presetModal">Cancel</button><button class="primary" type="submit">Save preset</button></div></form>
+</div></div>
+<script>
+(()=>{
+const KEY='dayledger.v2';
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const defaults={entries:[],categories:[{id:'work',name:'Work',color:'#8c47eb'},{id:'personal',name:'Personal',color:'#3b9bd8'},{id:'health',name:'Health',color:'#36b47c'},{id:'leisure',name:'Leisure',color:'#e39b43'}],presets:[]};
+let data=load(),selectedDate=today(),newestFirst=true;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.entries)&&Array.isArray(x.categories)&&Array.isArray(x.presets))return x}catch(e){}return structuredClone(defaults)}
+function save(){data.entries.forEach(e=>{delete e.name});localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cat(id){return data.categories.find(c=>c.id===id)||{name:'Uncategorized',color:'#777777'}}
+function mins(n){n=Math.max(0,Math.round(n));return `${Math.floor(n/60)}h ${String(n%60).padStart(2,'0')}m`}
+function prettyDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+function dateEntries(date){return data.entries.filter(e=>e.date===date)}
+function startMinutes(e){const [h,m]=e.start.split(':').map(Number);return h*60+m}
+function renderToday(){
+$('todayLabel').textContent=selectedDate===today()?'Today':prettyDate(selectedDate);
+const list=dateEntries(selectedDate).slice().sort((a,b)=>newestFirst?startMinutes(b)-startMinutes(a):startMinutes(a)-startMinutes(b));
+const total=list.reduce((s,e)=>s+Number(e.duration),0),remaining=Math.max(0,1440-total),pct=Math.min(100,total/1440*100);
+$('accounted').textContent=mins(total);$('remaining').textContent=mins(remaining);$('entriesCount').textContent=list.length;$('totalTracked').textContent=mins(total);$('percent').textContent=`${Math.round(pct)}% of day`;$('progressFill').style.width=pct+'%';
+$('entryList').innerHTML=list.length?list.map(e=>{const c=cat(e.category);return `<div class="entry"><div class="dot" style="background:${esc(c.color)}"></div><div class="entrymain"><div class="entrytitle">${esc(cat(e.category).name)}</div><div class="entrymeta">${esc(c.name)} · ${esc(e.start)} – ${endTime(e.start,e.duration)}</div></div><div class="duration">${mins(e.duration)}</div><div class="entryactions"><button aria-label="Edit" data-edit="${e.id}">✎</button><button aria-label="Delete" data-delete="${e.id}">×</button></div></div>`}).join(''):'<div class="empty">Nothing logged for this day yet.<br>Tap <b>Log activity</b> to add your first entry.</div>';
+$('quickArea').hidden=!data.presets.length;
+$('quickPresets').innerHTML=data.presets.map(p=>`<button class="quick" data-quick="${p.id}"><strong>${esc(p.name)}</strong><small>${mins(p.duration)}</small></button>`).join('');
+}
+function endTime(start,duration){let n=(startMinutes({start})+Number(duration))%1440;return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}
+function fillCategorySelect(id,selected){$(id).innerHTML=data.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if(selected&&data.categories.some(c=>c.id===selected))$(id).value=selected}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function suggestStart(date){const es=dateEntries(date);if(!es.length)return '09:00';const last=es.reduce((a,b)=>startMinutes(a)+Number(a.duration)>startMinutes(b)+Number(b.duration)?a:b);const n=Math.min(1439,startMinutes(last)+Number(last.duration));return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}
+function editEntry(id){const e=data.entries.find(x=>x.id===id);if(!e)return;fillCategorySelect('entryCategory',e.category);$('entryId').value=e.id;$('entryDate').value=e.date;$('entryStart').value=e.start;$('entryEnd').value=endTime(e.start,e.duration);$('entryModalTitle').textContent='Edit activity';openModal('entryModal')}
+function newEntry(preset){fillCategorySelect('entryCategory',preset?.category);$('entryId').value='';$('entryDate').value=selectedDate;$('entryStart').value=suggestStart(selectedDate);$('entryEnd').value=endTime($('entryStart').value,preset?.duration||60);$('entryModalTitle').textContent='Log activity';openModal('entryModal')}
+function renderHistory(){
+const all=$('historyRange').value==='all',month=$('monthPick').value||today().slice(0,7),filter=$('historyCategory').value;
+$('monthField').hidden=all;$('monthField').setAttribute('aria-hidden',String(all));
+const es=data.entries.filter(e=>(all||e.date.startsWith(month))&&(!filter||e.category===filter)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start));
+const total=es.reduce((s,e)=>s+Number(e.duration),0);
+$('monthTotal').textContent=`${mins(total)} total`;
+$('historyActivityTitle').textContent=all?'All-time trends':'Monthly activity';
+$('breakdownPeriod').textContent=all?'All time':'Selected month';
+if(all){
+ const buckets={};
+ es.forEach(e=>{const key=e.date.slice(0,7);buckets[key]=(buckets[key]||0)+Number(e.duration)});
+ const months=Object.entries(buckets).sort((a,b)=>a[0].localeCompare(b[0]));
+ const max=Math.max(1,...months.map(x=>x[1]));
+ $('historyTrend').hidden=false;
+ $('historyTrend').innerHTML=months.length?`<div class="trendchart">${months.map(([key,value])=>`<div class="trendcol" title="${key}: ${mins(value)}"><div class="trendbarwrap"><div class="trendbar" style="height:${Math.max(2,value/max*100)}%"></div></div><small>${new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1).toLocaleDateString(undefined,{month:'short',year:'2-digit'})}</small><b>${mins(value)}</b></div>`).join('')}</div>`:'<div class="empty">Your all-time trend will appear here once you log activities.</div>';
+ $('historyList').innerHTML=months.length?months.slice().reverse().map(([key,value])=>`<div class="entry"><div class="entrymain"><div class="entrytitle">${new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}</div><div class="entrymeta">${es.filter(e=>e.date.startsWith(key)).length} activities</div></div><div class="duration">${mins(value)}</div></div>`).join(''):'';
+}else{
+ $('historyTrend').hidden=true;
+ $('historyList').innerHTML=es.length?es.map(e=>{const c=cat(e.category);return `<div class="entry"><div class="dot" style="background:${esc(c.color)}"></div><div class="entrymain"><div class="entrytitle">${esc(cat(e.category).name)}</div><div class="entrymeta">${prettyDate(e.date)} · ${esc(e.start)} · ${esc(c.name)}</div></div><div class="duration">${mins(e.duration)}</div></div>`}).join(''):'<div class="empty">No matching activity in this month.</div>';
+}
+const sums={};es.forEach(e=>sums[e.category]=(sums[e.category]||0)+Number(e.duration));const vals=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+$('breakdown').innerHTML=vals.length?vals.map(([id,v])=>{const c=cat(id);return `<div class="statbar"><div class="name">${esc(c.name)}</div><div class="track"><span style="width:${total?v/total*100:0}%;background:${esc(c.color)}"></span></div><div class="val">${mins(v)}</div></div>`}).join(''):'<div class="empty">Category totals will appear here.</div>';
+}
+function renderSettings(){$('categoryList').innerHTML=data.categories.map(c=>`<div class="settingrow"><div style="display:flex;align-items:center;gap:0.625rem"><span class="dot" style="height:1.625rem;background:${esc(c.color)}"></span><div><b>${esc(c.name)}</b><small>${esc(c.color)}</small></div></div><div><button class="textbtn" data-cat-edit="${c.id}">Edit</button>${data.categories.length>1?`<button class="textbtn danger" data-cat-delete="${c.id}">Delete</button>`:''}</div></div>`).join('');$('presetList').innerHTML=data.presets.length?data.presets.map(p=>`<div class="settingrow"><div><b>${esc(p.name)}</b><small>${esc(cat(p.category).name)} · ${mins(p.duration)}</small></div><div><button class="textbtn" data-preset-edit="${p.id}">Edit</button><button class="textbtn danger" data-preset-delete="${p.id}">Delete</button></div></div>`).join(''):'<div class="empty">Create presets for activities you log often.</div>'}
+function render(){renderToday();renderHistory();renderSettings()}
+function switchView(v){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));if(v==='history')renderHistory();if(v==='settings')renderSettings()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('newEntry').onclick=()=>newEntry();
+$('prevDay').onclick=()=>{const d=new Date(selectedDate+'T12:00:00');d.setDate(d.getDate()-1);selectedDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;renderToday()};
+$('nextDay').onclick=()=>{const d=new Date(selectedDate+'T12:00:00');d.setDate(d.getDate()+1);selectedDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;renderToday()};
+$('sortToggle').onclick=()=>{newestFirst=!newestFirst;$('sortToggle').textContent=newestFirst?'Newest first':'Oldest first';renderToday()};
+$('entryForm').onsubmit=e=>{e.preventDefault();const id=$('entryId').value;const start=$('entryStart').value,end=$('entryEnd').value;let duration=start&&end?((startMinutes({start:end})-startMinutes({start})+1440)%1440):0;if(duration===0&&start!==end)return;if(start===end)duration=1440;const entry={id:id||uid(),category:$('entryCategory').value,date:$('entryDate').value,start,duration};if(!entry.date||!start||!end||!Number.isFinite(duration)||duration<1||duration>1440)return;if(id)data.entries=data.entries.map(x=>x.id===id?entry:x);else data.entries.push(entry);selectedDate=entry.date;save();closeModal('entryModal');render()};
+$('entryList').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(ed)editEntry(ed.dataset.edit);if(del&&confirm('Delete this activity?')){data.entries=data.entries.filter(x=>x.id!==del.dataset.delete);save();render()}});
+$('quickPresets').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(b){const p=data.presets.find(x=>x.id===b.dataset.quick);if(p)newEntry(p)}});
+$('monthPick').value=today().slice(0,7);$('monthPick').onchange=renderHistory;$('historyRange').onchange=renderHistory;
+$('historyCategory').onchange=renderHistory;
+function refreshSelects(){fillCategorySelect('entryCategory');fillCategorySelect('presetCategory');$('historyCategory').innerHTML='<option value="">All categories</option>'+data.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}
+$('addCategory').onclick=()=>{ $('categoryId').value='';$('categoryName').value='';$('categoryColor').value='#8c47eb';$('categoryHex').value='#8c47eb';$('categoryModalTitle').textContent='Add category';openModal('categoryModal')};
+$('categoryColor').oninput=()=>$('categoryHex').value=$('categoryColor').value;
+$('categoryHex').oninput=()=>{if(/^#[0-9a-fA-F]{6}$/.test($('categoryHex').value))$('categoryColor').value=$('categoryHex').value};
+$('categoryForm').onsubmit=e=>{e.preventDefault();const id=$('categoryId').value,name=$('categoryName').value.trim(),color=$('categoryHex').value;if(!/^#[0-9a-fA-F]{6}$/.test(color))return;const c={id:id||uid(),name,color};if(id)data.categories=data.categories.map(x=>x.id===id?c:x);else data.categories.push(c);save();closeModal('categoryModal');refreshSelects();render()};
+$('categoryList').addEventListener('click',e=>{const edit=e.target.closest('[data-cat-edit]'),del=e.target.closest('[data-cat-delete]');if(edit){const c=data.categories.find(x=>x.id===edit.dataset.catEdit);$('categoryId').value=c.id;$('categoryName').value=c.name;$('categoryColor').value=c.color;$('categoryHex').value=c.color;$('categoryModalTitle').textContent='Edit category';openModal('categoryModal')}if(del){const id=del.dataset.catDelete;if(!confirm('Delete this category? Existing entries will remain but show as Uncategorized.'))return;data.categories=data.categories.filter(c=>c.id!==id);data.entries.forEach(x=>{if(x.category===id)x.category=''});data.presets.forEach(x=>{if(x.category===id)x.category=''});save();refreshSelects();render()}});
+$('addPreset').onclick=()=>{refreshSelects();$('presetId').value='';$('presetName').value='';$('presetDuration').value=60;$('presetModalTitle').textContent='Add preset';openModal('presetModal')};
+$('presetForm').onsubmit=e=>{e.preventDefault();const id=$('presetId').value,p={id:id||uid(),name:$('presetName').value.trim(),category:$('presetCategory').value,duration:Number($('presetDuration').value)};if(!p.name||p.duration<1||p.duration>1440)return;if(id)data.presets=data.presets.map(x=>x.id===id?p:x);else data.presets.push(p);save();closeModal('presetModal');render()};
+$('presetList').addEventListener('click',e=>{const ed=e.target.closest('[data-preset-edit]'),del=e.target.closest('[data-preset-delete]');if(ed){const p=data.presets.find(x=>x.id===ed.dataset.presetEdit);refreshSelects();$('presetId').value=p.id;$('presetName').value=p.name;$('presetCategory').value=p.category;$('presetDuration').value=p.duration;$('presetModalTitle').textContent='Edit preset';openModal('presetModal')}if(del&&confirm('Delete this preset?')){data.presets=data.presets.filter(p=>p.id!==del.dataset.presetDelete);save();render()}});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({format:'Infinity backup',version:2,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Infinity-backup-${today()}.json`;a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.entries)||!Array.isArray(x.categories)||!Array.isArray(x.presets))throw Error('That file does not look like an Infinity backup.');if(!confirm('Import this backup? Choose OK to replace current data, or Cancel to keep current data.'))return;data={entries:x.entries,categories:x.categories,presets:x.presets};save();refreshSelects();render();alert('Backup imported.')}catch(err){alert(err.message||'Could not read that backup.')}finally{$('importFile').value=''}};
+refreshSelects();render();
+
+// Cache the app shell so Infinity can launch without an internet connection.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Infinity offline support could not be registered:', err);
+    });
+  });
+}
+})();
+</script>
+</body>
+</html>
